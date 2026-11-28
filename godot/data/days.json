@@ -1,0 +1,109 @@
+{
+	"start_day": "D1",
+	"days": {
+		"D1": {
+			"briefing": "Get loyalty above 10.",
+			"news": {"WEATHER": 1, "AD": 1, "POLITICS": 1},
+			"decisions": {"ONCE": 1, "CONTINUOUS": 1},
+			"modifiers": [],
+			"notes": ["note_welcome", "note_canvas"],
+			"conditions": [{"stat": "loyalty", "op": ">", "value": 10}],
+			"next_pass": "DR2",
+			"next_fail": "DL2"
+		},
+		"DL2": {
+			"briefing": "People prefer larger news.",
+			"news": {"WEATHER": 2, "POLITICS": 2, "AD": 2},
+			"decisions": {"ONCE": 1, "CONTINUOUS": 1},
+			"modifiers": ["size_matters"],
+			"notes": [],
+			"conditions": [],
+			"next_pass": "DL3",
+			"next_fail": "DL3"
+		},
+		"DR2": {
+			"briefing": "People prefer larger news.",
+			"news": {"WEATHER": 2, "POLITICS": 2, "AD": 2},
+			"decisions": {"ONCE": 1, "CONTINUOUS": 1},
+			"modifiers": ["size_matters"],
+			"notes": [],
+			"conditions": [],
+			"next_pass": "DR3",
+			"next_fail": "DR3"
+		},
+		"DL3": {
+			"briefing": "Get loyalty above 20.\nGet readership above 40.",
+			"news": {"WEATHER": 3, "POLITICS": 3, "AD": 3},
+			"decisions": {"ONCE": 1, "CONTINUOUS": 1},
+			"modifiers": [],
+			"notes": [],
+			"conditions": [{"stat": "readership", "op": ">", "value": 40}, {"stat": "loyalty", "op": ">", "value": 20}],
+			"next_pass": "DLR4",
+			"next_fail": "DLL4"
+		},
+		"DR3": {
+			"briefing": "Get loyalty above 20.\nGet readership above 40.",
+			"news": {"WEATHER": 3, "POLITICS": 3, "AD": 3},
+			"decisions": {"ONCE": 1, "CONTINUOUS": 1},
+			"modifiers": [],
+			"notes": [],
+			"conditions": [],
+			"next_pass": "DR4",
+			"next_fail": "DR4"
+		},
+		"DR4": {
+			"briefing": "Get loyalty above 40.\nGet readership above 40.",
+			"news": {"POLITICS": 2},
+			"decisions": {"ONCE": 1},
+			"modifiers": [],
+			"notes": [],
+			"conditions": [{"stat": "readership", "op": ">", "value": 40}, {"stat": "loyalty", "op": ">", "value": 40}],
+			"next_pass": "DRR5",
+			"next_fail": "DRL5"
+		},
+		"DLL4": {
+			"briefing": "No tasks.",
+			"news": {"WEATHER": 4, "POLITICS": 4, "AD": 4},
+			"decisions": {"ONCE": 1, "CONTINUOUS": 1},
+			"modifiers": [],
+			"notes": [],
+			"conditions": [],
+			"next_pass": "END1",
+			"next_fail": "END1"
+		},
+		"DLR4": {
+			"briefing": "No tasks.",
+			"news": {"WEATHER": 4, "POLITICS": 4, "AD": 4},
+			"decisions": {"ONCE": 1, "CONTINUOUS": 1},
+			"modifiers": [],
+			"notes": [],
+			"conditions": [],
+			"next_pass": "END2",
+			"next_fail": "END2"
+		},
+		"DRL5": {
+			"briefing": "",
+			"news": {"WEATHER": 4, "POLITICS": 4, "AD": 4},
+			"decisions": {"ONCE": 1, "CONTINUOUS": 1},
+			"modifiers": [],
+			"notes": [],
+			"conditions": [],
+			"next_pass": "END3",
+			"next_fail": "END3"
+		},
+		"DRR5": {
+			"briefing": "",
+			"news": {"WEATHER": 4, "POLITICS": 4, "AD": 4},
+			"decisions": {"ONCE": 1, "CONTINUOUS": 1},
+			"modifiers": [],
+			"notes": [],
+			"conditions": [],
+			"next_pass": "END4",
+			"next_fail": "END4"
+		},
+		"END1": {"ending": true, "ending_text": "You are done. Fired. Do not show your face at the newspaper again.\n\nEND 1"},
+		"END2": {"ending": true, "ending_text": "YOU HAVE FAILED.\n\nEND 2"},
+		"END3": {"ending": true, "ending_text": "YOU HAVE FAILED.\n\nEND 3"},
+		"END4": {"ending": true, "ending_text": "You have done glorious work!\n\nEND 4"}
+	}
+}

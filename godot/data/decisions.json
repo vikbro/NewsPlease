@@ -1,0 +1,16 @@
+{
+	"decisions": [
+		{"id": "once_loyalty_meter", "kind": "ONCE", "title": "Loyalty information", "body": "The Ministry of Information has allowed you to be informed about loyalty. Get the loyalty meter.", "cost": {"loyalty": 0, "money": 20, "readership": 0}, "effects": ["show_loyalty"]},
+		{"id": "once_readership_meter", "kind": "ONCE", "title": "Readership information", "body": "The Ministry of Information has allowed you to be informed about readership. Get the readership meter.", "cost": {"loyalty": 0, "money": 30, "readership": 0}, "effects": ["show_readership"]},
+		{"id": "once_money_meter", "kind": "ONCE", "title": "Financial information", "body": "The Ministry of Information has allowed you to be informed about finances. Get the finance meter.", "cost": {"loyalty": 0, "money": 30, "readership": 0}, "effects": ["show_money"]},
+		{"id": "once_clock", "kind": "ONCE", "title": "Time's up!", "body": "The Ministry of Labour has allowed the presence of a clock.", "cost": {"loyalty": 0, "money": 20, "readership": 0}, "effects": ["allow_clock"]},
+		{"id": "once_not_yours", "kind": "ONCE", "title": "YOU DO NOT DECIDE!", "body": "The M.I. has decided that the decision is not for you to decide.", "cost": {"loyalty": 0, "money": 0, "readership": 0}, "effects": []},
+		{"id": "once_who_you_work_for", "kind": "ONCE", "title": "What do you do?", "body": "I work for the government - APPROVE. I work for the people - REJECT.", "cost": {"loyalty": -10, "money": 0, "readership": 0}, "effects": ["chose_rebellion"]},
+
+		{"id": "cont_colour", "kind": "CONTINUOUS", "title": "Colored print!", "body": "The Ministry of Information has researched color printing machines.", "cost": {"loyalty": 0, "money": 90, "readership": 0}, "effects": ["allow_coloured_articles"]},
+		{"id": "cont_break", "kind": "CONTINUOUS", "title": "Break time", "body": "The Ministry of Labour has allowed the ability to take a break. You pay for this privilege every day.", "cost": {"loyalty": 0, "money": 10, "readership": 0}, "effects": ["allow_pause"]},
+		{"id": "cont_big_news", "kind": "CONTINUOUS", "title": "BIG NEWS", "body": "The Ministry of Information has researched big printing machines. You can print LARGE news.", "cost": {"loyalty": 0, "money": 80, "readership": 0}, "effects": ["allow_large_news"]},
+		{"id": "cont_medium_news", "kind": "CONTINUOUS", "title": "Medium News", "body": "The Ministry of Information has researched medium printing machines. You can print MEDIUM news.", "cost": {"loyalty": 0, "money": 50, "readership": 0}, "effects": ["allow_medium_news"]},
+		{"id": "cont_bigger_paper", "kind": "CONTINUOUS", "title": "More news!", "body": "The Ministry of Information has researched bigger paper. Your page grows by one row and one column.", "cost": {"loyalty": 0, "money": 80, "readership": 0}, "effects": ["enlarge_paper"]}
+	]
+}

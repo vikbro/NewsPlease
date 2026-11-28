@@ -1,0 +1,5 @@
+# Godot 4 import cache / editor state (regenerated automatically)
+.godot/
+/android/
+*.translation
+export_presets.cfg

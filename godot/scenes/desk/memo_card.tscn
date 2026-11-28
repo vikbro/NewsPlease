@@ -1,0 +1,82 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/memo_card.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/memo/memo_paper_PH.png" id="2_memo_ph"]
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[node name="MemoCard" type="PanelContainer"]
+custom_minimum_size = Vector2(360, 0)
+offset_right = 360.0
+offset_bottom = 200.0
+theme_override_styles/panel = SubResource("empty")
+script = ExtResource("1_script")
+
+[node name="Paper_PH" type="TextureRect" parent="." groups=["placeholder_art"]]
+layout_mode = 2
+texture = ExtResource("2_memo_ph")
+expand_mode = 1
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.8, 1)
+theme_override_font_sizes/font_size = 12
+text = "MINISTRY MEMO"
+
+[node name="TitleLabel" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Title"
+autowrap_mode = 3
+
+[node name="BodyLabel" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Body"
+autowrap_mode = 3
+
+[node name="CostLabel" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.12, 0.1, 1)
+theme_override_font_sizes/font_size = 14
+text = "Cost"
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ApproveButton" type="Button" parent="Margin/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "APPROVE"
+
+[node name="RejectButton" type="Button" parent="Margin/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "REJECT"
+
+[node name="Stamp" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 40
+text = "APPROVED"

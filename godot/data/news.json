@@ -1,0 +1,27 @@
+{
+	"news": [
+		{"id": "w_storm", "topic": "WEATHER", "title": "Storm ahead!", "body": "Our top scientists warn of a big storm coming tomorrow.", "loyalty": 4, "money": 0, "readership": 8},
+		{"id": "w_sunny_day", "topic": "WEATHER", "title": "Sunny Day!", "body": "The sun shall shine bright on this glorious day!", "loyalty": 2, "money": 0, "readership": 5},
+		{"id": "w_sunny", "topic": "WEATHER", "title": "Sunny!", "body": "The WA Institute has ordered great weather!", "loyalty": 4, "money": 0, "readership": 6},
+		{"id": "w_rain", "topic": "WEATHER", "title": "Rain!", "body": "The WA Institute has ordered rain!", "loyalty": 5, "money": 0, "readership": 7},
+		{"id": "w_heat", "topic": "WEATHER", "title": "HEAT!", "body": "Hide, unexpected heat wave incoming!", "loyalty": 2, "money": 0, "readership": 7},
+		{"id": "w_freezing", "topic": "WEATHER", "title": "FREEZING!", "body": "Hide, unexpected cold wave incoming!", "loyalty": 2, "money": 0, "readership": 7},
+
+		{"id": "p_wool", "topic": "POLITICS", "title": "GREAT SUCCESS!", "body": "Our leader has struck a deal for more exporting of wool!", "loyalty": 6, "money": 0, "readership": 8},
+		{"id": "p_chocolate_more", "topic": "POLITICS", "title": "GOOD NEWS!", "body": "More chocolate in the future!", "loyalty": 5, "money": 0, "readership": 9},
+		{"id": "p_believe", "topic": "POLITICS", "title": "GREAT SUCCESS!!!!!", "body": "We have even more reasons to believe in our system!", "loyalty": 8, "money": 0, "readership": 8},
+		{"id": "p_bad_choice", "topic": "POLITICS", "title": "BAD CHOICE", "body": "A town committee has chosen wrong and now is being punished.", "loyalty": 9, "money": 0, "readership": 10},
+		{"id": "p_results", "topic": "POLITICS", "title": "RESULTS", "body": "Our plans are successful - CC says.", "loyalty": 6, "money": 0, "readership": 8},
+		{"id": "p_chocolate_less", "topic": "POLITICS", "title": "BAD NEWS", "body": "LESS CHOCOLATE IN THE FUTURE.", "loyalty": -6, "money": 0, "readership": 11},
+		{"id": "p_corrupt", "topic": "POLITICS", "title": "HORRIBLE NEWS", "body": "THE COMMITTEE IS CORRUPT!", "loyalty": -10, "money": 0, "readership": 15},
+		{"id": "p_goldstein", "topic": "POLITICS", "title": "ENOUGH!", "body": "GOLDSTEIN WAS RIGHT!", "loyalty": -10, "money": 0, "readership": 16},
+
+		{"id": "a_bread", "topic": "AD", "title": "BREAD", "body": "Get the all new formula BREAD!", "loyalty": -1, "money": 3, "readership": 6},
+		{"id": "a_milk", "topic": "AD", "title": "MILK", "body": "Get the all new formula MILK!", "loyalty": -1, "money": 2, "readership": 5},
+		{"id": "a_soap", "topic": "AD", "title": "SOAP", "body": "If you are a clean person, USE SOAP.", "loyalty": -1, "money": 3, "readership": 6},
+		{"id": "a_perfume", "topic": "AD", "title": "PERFUMÈ", "body": "If you are an even cleaner person, USE PERFUMÈ.", "loyalty": -1, "money": 6, "readership": 4},
+		{"id": "a_hiio", "topic": "AD", "title": "HIIO", "body": "The water for those with TASTÈ.", "loyalty": -1, "money": 7, "readership": 3},
+
+		{"id": "s_make_way", "topic": "SPECIAL", "title": "MAKE WAY", "body": "Forest to be chopped for more newspapers.", "loyalty": 3, "money": 0, "readership": 8}
+	]
+}

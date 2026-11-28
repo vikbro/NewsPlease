@@ -1,0 +1,261 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/desk.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/desk/desk_background_PH.png" id="2_desk_ph"]
+[ext_resource type="PackedScene" path="res://scenes/ui/stats_hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/desk/news_grid.tscn" id="4_grid"]
+
+[sub_resource type="StyleBoxFlat" id="tray_style"]
+bg_color = Color(0.3, 0.22, 0.16, 0.85)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.18, 0.13, 0.09, 1)
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+
+[node name="Desk" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background_PH" type="TextureRect" parent="." groups=["placeholder_art"]]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_desk_ph")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="TopBar" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 1270.0
+offset_bottom = 52.0
+
+[node name="HBox" type="HBoxContainer" parent="TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="DayLabel" type="Label" parent="TopBar/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Day 1"
+
+[node name="StatsHud" parent="TopBar/HBox" instance=ExtResource("3_hud")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="ClockLabel" type="Label" parent="TopBar/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "08:00"
+
+[node name="PauseButton" type="Button" parent="TopBar/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "TAKE A BREAK"
+
+[node name="PrintButton" type="Button" parent="TopBar/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "SEND TO PRINT"
+
+[node name="WireTray" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 62.0
+offset_right = 350.0
+offset_bottom = 710.0
+theme_override_styles/panel = SubResource("tray_style")
+
+[node name="VBox" type="VBoxContainer" parent="WireTray"]
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="WireTray/VBox"]
+layout_mode = 2
+
+[node name="TrayTitle" type="Label" parent="WireTray/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.9, 0.8, 1)
+theme_override_font_sizes/font_size = 20
+text = "WIRE TRAY"
+
+[node name="TrayCount" type="Label" parent="WireTray/VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.8, 0.7, 1)
+theme_override_font_sizes/font_size = 14
+text = "0 waiting"
+
+[node name="Scroll" type="ScrollContainer" parent="WireTray/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="EnvelopeList" type="VBoxContainer" parent="WireTray/VBox/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="MemoScroll" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 362.0
+offset_top = 62.0
+offset_right = 742.0
+offset_bottom = 710.0
+horizontal_scroll_mode = 0
+
+[node name="MemoColumn" type="VBoxContainer" parent="MemoScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="PageArea" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 752.0
+offset_top = 58.0
+offset_right = 1272.0
+offset_bottom = 692.0
+mouse_filter = 2
+
+[node name="NewsGrid" parent="PageArea" instance=ExtResource("4_grid")]
+unique_name_in_owner = true
+layout_mode = 0
+
+[node name="HintLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 752.0
+offset_top = 694.0
+offset_right = 1272.0
+offset_bottom = 716.0
+theme_override_colors/font_color = Color(0.95, 0.9, 0.8, 1)
+theme_override_font_sizes/font_size = 12
+text = "Click: place / pick up    Right-click or R: rotate    Esc: back to tray"
+horizontal_alignment = 1
+
+[node name="DragLayer" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="EscMenu" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="Center" type="CenterContainer" parent="EscMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="EscMenu/Center"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="EscMenu/Center/Panel"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="EscMenu/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "MENU"
+horizontal_alignment = 1
+
+[node name="Info" type="Label" parent="EscMenu/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "The clock keeps ticking. Quitting abandons today; your game was saved this morning."
+autowrap_mode = 3
+
+[node name="EscResumeButton" type="Button" parent="EscMenu/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "BACK TO WORK"
+
+[node name="EscQuitButton" type="Button" parent="EscMenu/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "QUIT TO MAIN MENU"
+
+[node name="PauseOverlay" type="ColorRect" parent="."]
+unique_name_in_owner = true
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="Center" type="CenterContainer" parent="PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="PauseOverlay/Center"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="PauseOverlay/Center/Panel"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="PauseOverlay/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "ON BREAK"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="PauseOverlay/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "BACK TO WORK"
+
+[node name="ArrivalTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+one_shot = true
+
+[node name="ShiftTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+one_shot = true
